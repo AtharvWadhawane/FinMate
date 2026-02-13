@@ -27,7 +27,7 @@ export const sendVerificationEmail = async (email, username, verificationToken) 
         const verificationURL = `${process.env.FRONTEND_URL}/verify-email?token=${verificationToken}`;
 
         const mailOptions = {
-            from: `"Auth_System" <${process.env.EMAIL_USER}>`,
+            from: `"FinMate" <${process.env.EMAIL_USER}>`,
             to: email,
             subject: 'Verify Your Email Address',
             html: `
@@ -85,7 +85,7 @@ export const sendPasswordResetEmail = async (email, username, resetToken) => {
         const resetURL = `${process.env.FRONTEND_URL}/reset-password?token=${resetToken}`;
 
         const mailOptions = {
-            from: `"Auth_System" <${process.env.EMAIL_USER}>`,
+            from: `"FinMate" <${process.env.EMAIL_USER}>`,
             to: email,
             subject: 'Password Reset Request',
             html: `
@@ -147,7 +147,7 @@ export const sendWelcomeEmail = async (email, username) => {
         const transporter = createTransporter();
 
         const mailOptions = {
-            from: `"Auth_System" <${process.env.EMAIL_USER}>`,
+            from: `"FinMate" <${process.env.EMAIL_USER}>`,
             to: email,
             subject : 'Welcome to Our Platform',
             html: `

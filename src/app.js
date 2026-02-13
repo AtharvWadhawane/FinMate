@@ -28,6 +28,10 @@ app.use('/api/', limiter); // Apply rate limiting to all API routes
 import authRoutes from './routes/auth.routes.js';
 app.use('/api/auth', authRoutes);
 
+
+import categoryRoutes from './routes/category.routes.js'
+app.use('/api/categories',categoryRoutes);
+
 // Health check route
 app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'OK', message: 'Server is running' });

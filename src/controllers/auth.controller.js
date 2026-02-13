@@ -342,6 +342,7 @@ export const resetPassword = async (req, res) => {
     }
 };
 
+//change Password
 export const changePassword = async (req, res) => {
     try {
         //Extract data : 
@@ -364,7 +365,7 @@ export const changePassword = async (req, res) => {
         if (!isPasswordValid) {
             return res.status(401).json({
                 success: false,
-                message: "Current password is Incorrect !"
+                message: 'Current password is Incorrect !'
             });
         }
 
