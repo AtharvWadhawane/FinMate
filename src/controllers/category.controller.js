@@ -1,4 +1,5 @@
 import Category from "../models/category.model.js";
+import mongoose from "mongoose";
 
 
 //Create Category
@@ -135,7 +136,7 @@ export const updateCategory = async (req, res) => {
         return res.status(500).json({
             success: false,
             message: 'Failed to update',
-        })
+        });
     }
 };
 
@@ -158,14 +159,14 @@ export const deleteCategory = async (req, res) => {
         }
 
         //check if it is in use or not 
-        // const inUse = await category.isInUse(); //self-defined functionin model 
+        const inUse = await category.isInUse(); //self-defined function in model 
 
-        // if (inUse) {
-        //     return res.status(400).json({
-        //         success: false,
-        //         message: 'Category is in use cannot delete'
-        //     })
-        // }
+        if (inUse) {
+            return res.status(400).json({
+                success: false,
+                message: 'Category is in use cannot delete'
+            })
+        }
 
         //if not in use delete it 
         await Category.findOneAndDelete({ _id: categoryId, userId });

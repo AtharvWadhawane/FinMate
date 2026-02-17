@@ -25,12 +25,18 @@ app.use(express.urlencoded({ extended: true, limit: '16kb' })); // Parse URL-enc
 app.use(cookieParser()); // Parse cookies
 app.use('/api/', limiter); // Apply rate limiting to all API routes
 
+
 import authRoutes from './routes/auth.routes.js';
 app.use('/api/auth', authRoutes);
 
 
 import categoryRoutes from './routes/category.routes.js'
 app.use('/api/categories',categoryRoutes);
+
+
+import transactionRoutes from './routes/transaction.routes.js'
+app.use('/api/transactions',transactionRoutes);
+
 
 // Health check route
 app.get('/api/health', (req, res) => {
