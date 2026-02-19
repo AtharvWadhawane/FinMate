@@ -1,5 +1,5 @@
 import User from "../models/user.model.js";
-import { generateAccessToken, generateRefreshToken } from "../utils/generateTokens.utils.js"
+import { generateAccessToken, generateRefreshToken,verifyRefreshToken } from "../utils/generateTokens.utils.js"
 import {
     sendVerificationEmail,
     sendPasswordResetEmail,

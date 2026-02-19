@@ -46,6 +46,8 @@ const categorySchema = new mongoose.Schema(
 /*
 (userA, "food")
 (userA, "food") 
+
+there should not exist two categories with same name under one user 
 */
 categorySchema.index({ userId: 1, name: 1 }, { unique: true });
 

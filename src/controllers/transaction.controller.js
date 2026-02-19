@@ -114,6 +114,7 @@ export const getTransactions = async (req, res) => {
                 $lte: new Date(req.query.endDate)    // Less than or equal
             };
         }
+        // console.log('Filter:', filter);
 
         const transactions = await Transaction.find(filter)
             .sort({ date: -1 })           // Newest first
