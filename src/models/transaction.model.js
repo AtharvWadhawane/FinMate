@@ -48,7 +48,7 @@ const transactionSchema = new mongoose.Schema(
     }, { timestamps: true }
 );
 
-//indexes for faster queries 
+//indexes for faster queries for MongoDB performance optimization.
 transactionSchema.index({ userId: 1, date: -1 });  //userid + date
 transactionSchema.index({ userId: 1, categoryId: 1 }); //userid + categoryid
 

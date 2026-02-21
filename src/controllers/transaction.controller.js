@@ -21,7 +21,7 @@ export const createTransaction = async (req, res) => {
         const category = await Category.findOne({ _id: categoryId, userId })
 
         if (!category) {
-            return res.status(400).json({
+            return res.status(404).json({
                 success: false,
                 message: 'Category not found!'
             });
@@ -129,7 +129,8 @@ export const getTransactions = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: 'Failed to fetch transactions'
+            message: 'Failed to fetch transactions',
+            message: error.message
         });
     }
 };
@@ -181,6 +182,23 @@ export const updateTransaction = async (req, res) => {
             paymentMethod
         } = req.body;
 
+        if (categoryId) {
+            const category = await Category.findOne({ _id: categoryId, userId });
+
+            if (!category) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Category not found"
+                });
+            }
+
+            if (category.type !== transaction.type) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Budget only allowed for expense categories"
+                });
+            }
+        }
         const transaction = await Transaction.findOneAndUpdate(
             { _id: transactionId, userId }, //condition
             {
@@ -258,10 +276,12 @@ export const getTransactionStats = async (req, res) => {
         // 1. Basic income/expense totals
         const stats = await Transaction.aggregate([
             { $match: { userId: userId } },
-            { $group: {
-                _id: '$type',
-                total: { $sum: '$amount' }
-            }}
+            {
+                $group: {
+                    _id: '$type',
+                    total: { $sum: '$amount' }
+                }
+            }
         ]);
 
         let totalIncome = 0;
@@ -275,37 +295,45 @@ export const getTransactionStats = async (req, res) => {
         // 2. Category breakdown
         const categoryBreakdown = await Transaction.aggregate([
             { $match: { userId: userId } },
-            { $group: {
-                _id: '$categoryId',
-                total: { $sum: '$amount' },
-                type: { $first: '$type' }
-            }},
-            { $lookup: {
-                from: 'categories',
-                localField: '_id',
-                foreignField: '_id',
-                as: 'category'
-            }},
+            {
+                $group: {
+                    _id: '$categoryId',
+                    total: { $sum: '$amount' },
+                    type: { $first: '$type' }
+                }
+            },
+            {
+                $lookup: {
+                    from: 'categories',
+                    localField: '_id',
+                    foreignField: '_id',
+                    as: 'category'
+                }
+            },
             { $unwind: '$category' },
-            { $project: {
-                categoryName: '$category.name',
-                categoryIcon: '$category.icon',
-                type: 1,
-                total: 1
-            }}
+            {
+                $project: {
+                    categoryName: '$category.name',
+                    categoryIcon: '$category.icon',
+                    type: 1,
+                    total: 1
+                }
+            }
         ]);
 
         // 3. Monthly stats
         const monthlyStats = await Transaction.aggregate([
             { $match: { userId: userId } },
-            { $group: {
-                _id: {
-                    year: { $year: '$date' },
-                    month: { $month: '$date' },
-                    type: '$type'
-                },
-                total: { $sum: '$amount' }
-            }},
+            {
+                $group: {
+                    _id: {
+                        year: { $year: '$date' },
+                        month: { $month: '$date' },
+                        type: '$type'
+                    },
+                    total: { $sum: '$amount' }
+                }
+            },
             { $sort: { '_id.year': 1, '_id.month': 1 } }
         ]);
 

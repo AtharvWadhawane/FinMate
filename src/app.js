@@ -37,6 +37,9 @@ app.use('/api/categories',categoryRoutes);
 import transactionRoutes from './routes/transaction.routes.js'
 app.use('/api/transactions',transactionRoutes);
 
+import budgetRoutes from './routes/budget.routes.js'
+app.use('/api/budgets',budgetRoutes);
+
 
 // Health check route
 app.get('/api/health', (req, res) => {
