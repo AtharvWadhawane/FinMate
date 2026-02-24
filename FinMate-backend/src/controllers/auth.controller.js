@@ -70,6 +70,9 @@ export const register = async (req, res) => {
     }
 };
 
+/*
+generate a secret token, email it to the user, and when they send it back, you confirm they own the email and mark them as verified.
+*/
 // Verify email
 export const verifyEmail = async (req, res) => {
     try {
