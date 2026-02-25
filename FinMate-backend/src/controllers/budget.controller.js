@@ -299,7 +299,7 @@ export const getBudgetStats = async (req, res) => {
 
         let status = "safe";
         if (percentageUsed >= 90) {
-            status = "TakeCare!"; //or danger
+            status = "danger"; //or danger
         } else if (percentageUsed >= 70) {
             status = "warning";
         }

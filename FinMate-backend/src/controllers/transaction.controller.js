@@ -192,10 +192,10 @@ export const updateTransaction = async (req, res) => {
                 });
             }
 
-            if (category.type !== transaction.type) {
+            if (category.type !== type) {
                 return res.status(400).json({
                     success: false,
-                    message: "Budget only allowed for expense categories"
+                    message: "Category type does not match transaction type"
                 });
             }
         }
